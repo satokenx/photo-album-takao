@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+originals/
+unused/
+使わなかった写真/
+元の写真/
+selection.json
+*.heic
+*.HEIC
+.env*
+*.tsbuildinfo

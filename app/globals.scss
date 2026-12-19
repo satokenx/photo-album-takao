@@ -1,0 +1,541 @@
+@use '../styles/tokens' as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: $mist;
+  color: $ink;
+  font-family: $font-body;
+  font-size: 17px;
+  line-height: 1.95;
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid $ginkgo;
+  outline-offset: 3px;
+}
+
+/* ---------- ヒーロー ---------- */
+.hero {
+  position: relative;
+  height: calc(100svh - #{$tabbar-h});
+  min-height: 520px;
+  overflow: hidden;
+  background: $cedar;
+  color: #fff;
+  display: grid;
+  grid-template-columns: minmax(380px, 40%) minmax(0, 1fr);
+}
+
+.hero-photo {
+  position: relative;
+  order: 2;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 38%;
+    animation: settle 2.4s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba($cedar, 0.55) 0%, rgba($cedar, 0) 14%);
+  }
+}
+
+.hero-text {
+  align-self: end;
+  padding: 48px clamp(36px, 3.6vw, 72px) 64px;
+  overflow: hidden;
+  animation: rise 1.2s 0.4s ease-out both;
+}
+
+.hero-title {
+  margin: 0;
+  font-family: $font-head;
+  font-weight: 800;
+  font-size: clamp(44px, 4.8vw, 112px);
+  white-space: nowrap;
+  line-height: 1.05;
+  letter-spacing: 0.06em;
+  word-break: keep-all;
+}
+
+.hero-rule {
+  display: block;
+  width: 56px;
+  height: 4px;
+  margin: 22px 0 14px;
+  background: $momiji;
+}
+
+.hero-sub {
+  margin: 0;
+  font-family: $font-head;
+  font-weight: 700;
+  font-size: clamp(18px, 2vw, 24px);
+  line-height: 1.6;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 6px 0 0;
+  font-size: 15px;
+  color: rgba(#fff, 0.82);
+  letter-spacing: 0.04em;
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- タブ ---------- */
+.tabbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: $cedar;
+  height: $tabbar-h;
+  border-top: 1px solid rgba(#fff, 0.08);
+}
+
+.tabbar-in {
+  max-width: 1240px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tab {
+  flex: none;
+  min-height: 42px;
+  padding: 6px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(#fff, 0.35);
+  background: transparent;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+
+  &:hover {
+    background: rgba(#fff, 0.1);
+  }
+
+  &.on {
+    background: $momiji;
+    border-color: $momiji;
+  }
+}
+
+/* ---------- 章 ---------- */
+.chapter {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 88px 40px 96px;
+}
+
+.chapter-head {
+  max-width: $text-w;
+  margin: 0 auto 40px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid $line;
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+}
+
+.chapter-no {
+  font-family: $font-head;
+  font-weight: 800;
+  font-size: 64px;
+  line-height: 1;
+  color: $momiji;
+}
+
+.chapter-title {
+  margin: 0;
+  font-family: $font-head;
+  font-weight: 800;
+  font-size: clamp(30px, 4vw, 44px);
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+}
+
+.story-text {
+  max-width: $text-w;
+  margin: 0 auto 1.5em;
+}
+
+.story-photos {
+  margin: 48px auto 56px;
+  display: grid;
+  gap: 16px;
+
+  figure {
+    margin: 0;
+  }
+
+  .photo {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    overflow: hidden;
+    background: $mist-deep;
+  }
+
+  img {
+    width: 100%;
+  }
+
+  figcaption {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: rgba($ink, 0.72);
+  }
+
+  &.n1 {
+    max-width: 860px;
+
+    img {
+      height: auto;
+    }
+  }
+
+  &.n2,
+  &.n3 {
+    align-items: start;
+
+    img {
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+    }
+  }
+
+  &.n2 {
+    max-width: 1000px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  &.n3 {
+    max-width: 1160px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.next {
+  max-width: $text-w;
+  margin: 72px auto 0;
+  padding-top: 40px;
+  border-top: 1px solid $line;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.next-btn {
+  min-height: 48px;
+  padding: 10px 28px;
+  border-radius: 4px;
+  border: 0;
+  background: $cedar;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+
+  &:hover {
+    background: $momiji;
+  }
+}
+
+/* ---------- フッター ---------- */
+.footer {
+  background: $cedar;
+  color: rgba(#fff, 0.8);
+  text-align: center;
+  padding: 48px 16px 56px;
+  font-size: 14px;
+
+  p {
+    margin: 0;
+  }
+}
+
+.footer-title {
+  font-family: $font-head;
+  font-weight: 800;
+  font-size: 22px;
+  color: #fff;
+  margin-bottom: 4px !important;
+  letter-spacing: 0.08em;
+}
+
+/* ---------- 拡大表示 ---------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(#0d1510, 0.95);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 72px 24px;
+
+  img {
+    max-width: 100%;
+    max-height: calc(100svh - 120px);
+    object-fit: contain;
+  }
+}
+
+.lightbox-info {
+  display: flex;
+  gap: 20px;
+  color: rgba(#fff, 0.8);
+  font-size: 14px;
+  margin: 12px 0 0;
+}
+
+.lb {
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid rgba(#fff, 0.3);
+  background: rgba(#000, 0.3);
+  color: #fff;
+  font-size: 30px;
+  line-height: 1;
+
+  &:hover {
+    background: $momiji;
+    border-color: $momiji;
+  }
+}
+
+.lb-close {
+  top: 14px;
+  right: 14px;
+}
+
+.lb-prev,
+.lb-next {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lb-prev {
+  left: 12px;
+}
+
+.lb-next {
+  right: 12px;
+}
+
+@media (min-width: 1100px) {
+  .tabbar-in {
+    max-width: none;
+    padding: 0 clamp(36px, 3.6vw, 72px);
+  }
+}
+
+/* ---------- 狭いパソコン・タブレット ---------- */
+@media (min-width: #{$sp + 1}) and (max-width: 1099px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .hero-photo {
+    order: 0;
+
+    img {
+      object-position: 50% 72%;
+    }
+
+    &::after {
+      display: none;
+    }
+  }
+
+  .hero-text {
+    padding: 28px 40px 32px;
+  }
+
+  .hero-title {
+    font-size: clamp(44px, 7vw, 72px);
+  }
+
+  .hero-rule {
+    margin: 16px 0 10px;
+  }
+}
+
+/* ---------- スマホ ---------- */
+@media (max-width: $sp) {
+  body {
+    font-size: 16px;
+    line-height: 1.9;
+  }
+
+  .hero {
+    display: block;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .hero-photo {
+    position: relative;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: auto;
+      object-fit: initial;
+    }
+
+    &::after {
+      display: none;
+    }
+  }
+
+  .hero-text {
+    position: relative;
+    z-index: 1;
+    margin: -36px 16px 0;
+    padding: 24px 22px 26px;
+    background: $cedar;
+    border-radius: 4px;
+  }
+
+  .hero-title {
+    font-size: clamp(38px, 11vw, 56px);
+  }
+
+  .hero-rule {
+    margin: 16px 0 10px;
+  }
+
+  .hero {
+    padding-bottom: 20px;
+  }
+
+  .tabbar-in {
+    padding: 0 16px;
+    gap: 10px;
+  }
+
+  .tab {
+    padding: 6px 18px;
+  }
+
+  .chapter {
+    padding: 48px 20px 64px;
+  }
+
+  .chapter-no {
+    font-size: 48px;
+  }
+
+  .story-photos {
+    margin: 32px auto 40px;
+
+    &.n1,
+    &.n2,
+    &.n3 {
+      grid-template-columns: minmax(0, 1fr);
+
+      img {
+        aspect-ratio: auto;
+        height: auto;
+        object-fit: initial;
+      }
+    }
+
+    &.many {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+
+      img {
+        aspect-ratio: 1;
+        object-fit: cover;
+      }
+    }
+  }
+
+  .next {
+    justify-content: stretch;
+
+    .next-btn {
+      width: 100%;
+    }
+  }
+
+  .lightbox {
+    padding: 56px 8px 24px;
+  }
+
+  .lb-prev,
+  .lb-next {
+    top: auto;
+    bottom: 16px;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo img,
+  .hero-text {
+    animation: none;
+  }
+}
